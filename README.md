@@ -1,4 +1,4 @@
-# React Interview Practice
+# Practice 2026
 
 Each exercise is a standalone React app in this repository.
 
