@@ -1,0 +1,27 @@
+.like-demo {
+  padding: 40px 16px;
+}
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #888;
+  border-radius: 24px;
+  padding: 8px 16px;
+  background: white;
+  color: #666;
+  font: inherit;
+  cursor: pointer;
+}
+
+.like-button:hover {
+  border-color: #c72036;
+  color: #c72036;
+}
+
+.like-button.liked {
+  border-color: #c72036;
+  background: #c72036;
+  color: white;
+}
