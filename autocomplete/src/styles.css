@@ -1,0 +1,70 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #252940;
+  background: #f3f4fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 32rem;
+  margin: 3rem auto;
+  padding-inline: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 650;
+}
+
+input,
+.search-results button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.4rem;
+  font: inherit;
+  color: inherit;
+}
+
+input {
+  border: 1px solid #787da0;
+  background: #fff;
+}
+
+input:focus-visible,
+.search-results button:focus-visible {
+  outline: 2px solid #454aa0;
+  outline-offset: 2px;
+}
+
+.search-results {
+  margin: 0.4rem 0 0;
+  padding: 0.25rem;
+  border: 1px solid #b9bcd3;
+  border-radius: 0.4rem;
+  background: #fff;
+  list-style: none;
+}
+
+.search-results button {
+  border: 0;
+  background: transparent;
+  text-align: start;
+  cursor: pointer;
+}
+
+.search-results button:hover {
+  background: #eef0ff;
+}
+
+.empty-result {
+  padding: 0.65rem 0.8rem;
+}
