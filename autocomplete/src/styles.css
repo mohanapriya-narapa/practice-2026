@@ -68,3 +68,8 @@ input:focus-visible,
 .empty-result {
   padding: 0.65rem 0.8rem;
 }
+
+.search-source {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+}

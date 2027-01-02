@@ -1,6 +1,6 @@
 # City Search Autocomplete
 
-Type `san` to see matching cities. Choosing a city fills the input and closes the list.
+Type `san` to see matching cities. On a cache miss, the app waits for a 300 ms pause, then calls a mock API. Clear the field and type `san` again to see the cached results immediately. The cache lives in memory for as long as the widget is mounted. Choosing a city fills the input and closes the list.
 Clearing the input hides the list. A query with zero matches shows **No results found**.
 
 ```bash

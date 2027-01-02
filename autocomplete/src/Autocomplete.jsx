@@ -1,32 +1,31 @@
-import { useState } from 'react'
 import SearchInput from './SearchInput.jsx'
 import SearchResultList from './SearchResultList.jsx'
+import useAutocomplete from './useAutocomplete.js'
 
-export default function Autocomplete({ cities }) {
-  const [query, setQuery] = useState('')
-  const [open, setOpen] = useState(false)
-
-  function findResults(text) {
-    const prefix = text.trim().toLowerCase()
-    return cities.filter(city => city.toLowerCase().startsWith(prefix))
-  }
-
-  function handleQueryChange(text) {
-    setQuery(text)
-    setOpen(text.trim() !== '')
-  }
-
-  function handleSelect(city) {
-    setQuery(city)
-    setOpen(false)
-  }
-
-  const results = findResults(query)
+export default function Autocomplete() {
+  const {
+    query, open, status, results, source, handleQueryChange, handleSelect, retry,
+  } = useAutocomplete()
 
   return (
     <div className="autocomplete">
       <SearchInput value={query} onChange={handleQueryChange} />
-      {open && <SearchResultList results={results} onSelect={handleSelect} />}
+
+      {open && status === 'loading' && <p role="status">Loading suggestions…</p>}
+
+      {open && status === 'error' && (
+        <div>
+          <p role="alert">Could not load suggestions.</p>
+          <button type="button" onClick={retry}>Retry</button>
+        </div>
+      )}
+
+      {open && status === 'success' && (
+        <>
+          <p className="search-source">{source === 'cache' ? 'From cache' : 'From mock API'}</p>
+          <SearchResultList results={results} onSelect={handleSelect} />
+        </>
+      )}
     </div>
   )
 }
